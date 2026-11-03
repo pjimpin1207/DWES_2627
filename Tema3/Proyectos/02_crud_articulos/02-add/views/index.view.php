@@ -55,7 +55,7 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th scope="col">ID</th>
+                                <th scope="col" class="text-end">ID</th>
                                 <th scope="col">Descripción</th>
                                 <th scope="col">Modelo</th>
                                 <th scope="col">Categorías</th>
@@ -96,11 +96,9 @@
 
                         <tfoot>
                             <tr>
-                                <td colspan="4" class="text-end">Total</td>
-                                <td class="text-end">
-                                    <?= count($articulos) ?>
+                                <td colspan="7" class="text-end fw-bold">
+                                    Total de artículos: <?= count($articulos) ?>
                                 </td>
-                                <td></td>
                             </tr>
                         </tfoot>
                     </table>

@@ -61,7 +61,7 @@
                                 <th scope="col">Categorías</th>
                                 <th scope="col" class="text-end">Unidades</th>
                                 <th scope="col" class="text-end">Precio</th>
-                                <th scope="col" class="text-center">Acciones</th>
+                                <th scope="col" class="text-end">Acciones</th>
                             </tr>
                         </thead>
 
@@ -93,7 +93,7 @@
                                 </td>
 
                                 <!-- Botones de acciones -->
-                                <td class="text-center">
+                                <td class="text-end">
                                     <div class="btn-group" role="group">
 
                                         <!-- Botón Ver -->
@@ -128,12 +128,9 @@
 
                         <tfoot>
                             <tr>
-                                <td colspan="4" class="text-end">Total</td>
-                                <td class="text-end">
-                                    <?= count($articulos) ?>
+                                <td colspan="7" class="text-end fw-bold">
+                                    Total de artículos: <?= count($articulos) ?>
                                 </td>
-                                <td></td>
-                                <td></td>
                             </tr>
                         </tfoot>
                     </table>

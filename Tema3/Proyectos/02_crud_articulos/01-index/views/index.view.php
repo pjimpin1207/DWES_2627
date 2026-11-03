@@ -72,15 +72,9 @@
 
                         <tfoot>
                             <tr>
-                                <td colspan="4" class="text-end fw-bold">
-                                    Total de artículos
+                                <td colspan="7" class="text-end fw-bold">
+                                    Total de artículos: <?= count($articulos) ?>
                                 </td>
-
-                                <td class="text-end fw-bold">
-                                    <?= count($articulos) ?>
-                                </td>
-
-                                <td></td>
                             </tr>
                         </tfoot>
                     </table>
