@@ -3,20 +3,19 @@
 /**
  * order.php
  *
- * permite ordenar articulos por los diferentes criterios
+ * permite ordenar artículos por los diferentes criterios
  *
- * @package    CRUD LibrArticulosos
+ * @package    CRUD Artículos
  * @author     Pablo Jimenez Pinto
  * @version    1.0
  * 
- * Tabla  libros:
-    *  - id (INT, PRIMARY KEY, AUTO_INCREMENT)
-    *  - titulo (VARCHAR(255))
-    *  - autor (VARCHAR(255))
-    *  - editorial (VARCHAR(255))
-    *  - generos 
-    *  - precio 
-
+ * Tabla articulos:
+ *  - id (INT, PRIMARY KEY, AUTO_INCREMENT)
+ *  - titulo (VARCHAR(255))
+ *  - autor (VARCHAR(255))
+ *  - editorial (VARCHAR(255))
+ *  - generos 
+ *  - precio 
 */
 
 // Cargar librerias
@@ -26,17 +25,22 @@ require_once 'libs/functions.php';
 
 // Negociado
 // Obtener el criterio de ordenacion
-// order.php?criterio=titulo = ordenar la tabla de libros por titulo
-$criterio = htmlspecialchars($_GET['criterio'] ?? null);
+// order.php?criterio=titulo = ordenar la tabla de articulos por titulo
+$criterio = htmlspecialchars($_GET['criterio'] ?? 'id');
 
 // Validar el criterio recibido
+// Cambia esto por tus claves reales
+$criterios_validos = ['id', 'descripcion', 'marca', 'modelo', 'precio'];
+if (!in_array($criterio, $criterios_validos)) {
+    $criterio = 'id';
+}
 
-// Cargar el array de libros
-$libros = get_libros();
+// Cargar el array de articulos
+$articulos = get_articulo();
 
-// Ordenar el array de libros segun el criterio recibido
-$array_criterio = array_column($libros, $criterio);
-array_multisort($array_criterio, SORT_ASC, $libros);
+// Ordenar el array de articulos segun el criterio recibido
+$array_criterio = array_column($articulos, $criterio);
+array_multisort($array_criterio, SORT_ASC, $articulos);
 
-// Cargo la vista PRINCIPAL PARA MOSTRAR LA TABLA DE LIBROS ORDENADA
+// Cargar la vista principal para mostrar ya ordenado
 require_once 'views/index.view.php';
