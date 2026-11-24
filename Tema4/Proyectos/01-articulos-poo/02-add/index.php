@@ -6,7 +6,7 @@
  * Página principal del proyecto CRUD de artículos. Muestra la tabla de artículos, cada artículo es un ob
  *
  * @package    CRUD Artículos
- * @author     Pablo Jimenez Pinto
+ * @author     Tu Nombre
  * @version    1.0
  *
  * Tabla artículos:
@@ -19,33 +19,25 @@
  *  - precio
  */
 
-// cargar las clases
+// Cargar clases
 require_once __DIR__ . '/class/Articulo.php';
 require_once __DIR__ . '/class/Tarticulos.php';
 
-// iniciar  la sesión para persistir los datos entre páginas
-session_start();
+// Models - no lo necesitamos NO BASE DE DATOS
 
-// Gestionar la instancia de Tarticulos mediante la sesión
-if (!isset($_SESSION['tabla_articulos'])) {
-    // Si no existe en sesión, creamos el objeto y cargamos los artículos de prueba
-    $tabla_articulos = new Tarticulos();
-    $tabla_articulos->addArticulos();
-    
-    // Guardamos en sesión para que esté disponible al crear uno nuevo
-    $_SESSION['tabla_articulos'] = $tabla_articulos;
-} else {
-    // Si ya existe, lo recuperamos con todos los artículos (incluidos los nuevos)
-    $tabla_articulos = $_SESSION['tabla_articulos'];
-}
+// 1. Crear un array de objetos de la clase Articulo
+$tabla_articulos = new Tarticulos();
 
-// 4. Obtener el array de artículos
+// 2. Añadir artículos al array
+$tabla_articulos->addArticulos();
+
+// 3. Obtener el array de artículos
 $articulos = $tabla_articulos->getTarticulos();
 
-// 5. Obtener el array de marcas - es metodo estático
+// 4. Obtener el array de marcas - es  metodo estático, no necesitamos crear un objeto de la clase Tarticulos
 $marcas = Tarticulos::getMarcas();
 
-// 6. Obtener el array de categorías - es metodo estático
+// 5. Obtener el array de categorías - es  metodo estático, no necesitamos crear un objeto de la clase Tarticulos
 $categorias = Tarticulos::getCategorias();
 
 // Views

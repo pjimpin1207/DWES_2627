@@ -1,46 +1,53 @@
 <?php
 
-// cargar clases
+/*
+    controlador: create.php
+    descripción: Añade un nuevor artículo al  array de artículos.
+*/
+
+// Cargamos las clases necesarias
 require_once __DIR__ . '/class/Articulo.php';
 require_once __DIR__ . '/class/Tarticulos.php';
 
-// iniciar sesión
-session_start();
+// Cargamos los detalles del formulario
+$descripcion = $_POST['descripcion'] ?? null;
+$modelo = $_POST['modelo'] ?? null;
+$marca = (int) $_POST['marca']?? null;
+$categorias = $_POST['categorias'] ?? null;
+$unidades = $_POST['unidades']?? null;
+$precio = $_POST['precio']?? null;
 
-// Redirigir si se accede directamente por GET
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: new.php');
-    exit;
-}
+// Validación no se  hace
 
-// Recoger datos del formulario
-$descripcion = $_POST['descripcion'] ?? '';
-$modelo      = $_POST['modelo'] ?? '';
-$marca       = (int)($_POST['marca'] ?? 0);
-$categorias  = $_POST['categorias'] ?? []; // Si no se marca ninguna, será un array vacío
-$unidades    = (int)($_POST['unidades'] ?? 0);
-$precio      = (float)($_POST['precio'] ?? 0.0);
+// Generar id del nuevo artículo
+$id = 6; // En un caso real, se generaría automáticamente
 
-// Generar ID automático (usamos uniqid para garantizar un identificador rápido)
-$id = uniqid('art_');
+// Creamos un nuevo artículo de la clase Articulo
+$articulo = new Articulo(
+    $id,
+    $descripcion, 
+    $modelo, 
+    $marca, 
+    $categorias, 
+    $unidades, 
+    $precio
+);
 
-// Instanciar el nuevo artículo
-$nuevoArticulo = new Articulo($id, $descripcion, $modelo, $marca, $categorias, $unidades, $precio);
+// Creamos un objeto de la clase Tarticulos
+$tabla_articulos = new Tarticulos();
 
-// Recuperar el gestor de la sesión (usando la variable 'tabla_articulos' de tu index.php)
-if (isset($_SESSION['tabla_articulos'])) {
-    $tabla_articulos = $_SESSION['tabla_articulos'];
-} else {
-    $tabla_articulos = new Tarticulos();
-    $tabla_articulos->addArticulos();
-}
+// Cargamos los datos
+$tabla_articulos->addArticulos();
 
-// Añadir a la colección
-$tabla_articulos->addArticulo($nuevoArticulo);
+// Añadimos el nuevo artículo al array de artículos
+$tabla_articulos->create($articulo);
 
-// Actualizar la sesión
-$_SESSION['tabla_articulos'] = $tabla_articulos;
+// Cargamos los arrays de marcas y categorías para generar el formulario dinámico
+$marcas = Tarticulos::getMarcas();
+$categorias = Tarticulos::getCategorias();
 
-// Redirigir a la vista principal
-header('Location: index.php');
-exit;
+// Cargamos la tabla de artículos
+$articulos = $tabla_articulos->getTarticulos();
+
+// Cargamos la vista principal de la aplicación
+require_once __DIR__ . '/views/index.view.php';

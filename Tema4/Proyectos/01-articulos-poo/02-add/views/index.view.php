@@ -9,18 +9,19 @@
     <!-- css bootstrap 6.0 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 
+
     <!-- icons bootstrap 1.13.2 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
 <body>
     <!-- capa principal de la aplicación -->
-    <div class="container mt-3 pb-5">
+    <div class="container mt-3">
 
         <!-- cabecera de la aplicación -->
         <header class="bg-primary text-white p-3 mb-3">
             <i class="bi bi-stack"></i>
-            <span class="fs-6">Proyecto 4.1 - CRUD Artículos - POO Encapsulación</span>
+            <span class="fs-6 text-white">Proyecto 4.1 - CRUD Artículos - POO Encapsulación</span>
         </header>
 
         <!-- Menú principal de la aplicación -->
@@ -41,7 +42,7 @@
                                 <a class="nav-link active" aria-current="page" href="index.php">Listado</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="new.php">Añadir artículo</a>
+                                <a class="nav-link active" aria-current="page" href="new.php">Nuevo</a>
                             </li>
                         </ul>
                     </div>
@@ -53,7 +54,7 @@
         <main>
             <div class="content">
                 <legend>Tabla de artículos - POO</legend>
-                
+
                 <table class="table">
                     <thead>
                         <tr>
@@ -86,19 +87,15 @@
                         </tr>
                     </tfoot>
                 </table>
-
-                <!-- Botón Añadir artículo movido abajo -->
-                <div class="mt-3">
-                    <a href="new.php" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Añadir artículo</a>
-                </div>
             </div>
+
         </main>
 
         <!-- pie de página de la aplicación -->
         <footer class="footer mt-auto py-3 fixed-bottom bg-light">
             <div class="container">
                 <span class="text-muted">&copy; 2026
-                    Pablo Jimenez Pinto - DWES - 2º DAW - Curso 26/27
+                    Pablo Jiménez Pinto - DWES - 2º DAW - Curso 26/27
                 </span>
             </div>
         </footer>

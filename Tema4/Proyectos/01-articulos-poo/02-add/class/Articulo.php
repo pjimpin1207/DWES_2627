@@ -2,7 +2,7 @@
 
 /*
     fichero: Articulos.php
-    @autor: Pablo Jimenez Pinto
+    @autor: Juan Carlos Moreo
     @fecha: 
     @proyecto: proyecto41
 */
