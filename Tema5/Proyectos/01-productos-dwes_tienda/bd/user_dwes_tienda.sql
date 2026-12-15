@@ -1,4 +1,4 @@
--- Active: 1795459170162@@127.0.0.1@3306@dwes_tienda
+-- Active: 1796070856754@@127.0.0.1@3306@dwes_tienda
 
 /*
     Permite la creación de un usuario con privilegios restringidos:

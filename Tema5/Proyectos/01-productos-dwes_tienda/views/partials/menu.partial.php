@@ -18,7 +18,24 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="new.php">Nuevo</a>
                     </li>
+                    <li class="nav-item">
+                        <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                            Ordenar
+                        </button>
+                        <div class="menu">
+                            <a class="menu-item" href="order.php?criterio=1">Id</a>
+                            <a class="menu-item" href="order.php?criterio=2">Nombre</a>
+                            <a class="menu-item" href="order.php?criterio=3">Descripción</a>
+                            <a class="menu-item" href="order.php?criterio=4">Categoría</a>
+                            <a class="menu-item" href="order.php?criterio=5">Stock</a>
+                            <a class="menu-item" href="order.php?criterio=6">Precio</a>
+                        </div>
+                    </li>
                 </ul>
+                <form class="hstack gap-2" role="search" action="filter.php" method="get">
+                    <input class="form-control" type="search" name="expresion" placeholder="Buscar..." aria-label="Buscar" value="<?= htmlspecialchars((string) ($_GET['expresion'] ?? '')) ?>">
+                    <button class="btn-solid theme-secondary" type="submit">Buscar</button>
+                </form>
             </div>
         </dialog>
     </div>

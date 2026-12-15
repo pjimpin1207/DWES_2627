@@ -3,32 +3,36 @@
 /*
     Controlador: index.php
     Descripción: Muestra todos los productos
-    
 */
 
 declare(strict_types=1);
 
-// Carga configuración de la BD, la clase Conexion y el modelo Producto
-require_once 'config/configDB.php';
-require_once 'class/Conexion.php';
-require_once 'class/Producto.php';
-require_once 'models/ProductoModel.php';
+// Carga configuración de la BD, la clase Conexion, la clase Producto y el modelo ProductoModel
+require_once __DIR__ . '/config/configDB.php';
+require_once __DIR__ . '/class/Conexion.php';
+require_once __DIR__ . '/class/Producto.php';
+require_once __DIR__ . '/models/ProductoModel.php';
 
-// Crear conexión
-$db = new Conexion();
+$db = null;
 
-// Cargar el modelo
+try {
+    // Crear conexión
+    $db = new Conexion();
 
-// Crear un objeto de la clase Producto
-// Se le pasa la conexión.
-$productoModel = new ProductoModel($db->getConexion());
+    // Cargar el modelo pasando la conexión
+    $productoModel = new ProductoModel($db->getConexion());
 
-// Ejecutamos el método obtenerProductos() de la clase Producto
-// Devuelve un mysqli_result
-$productos = $productoModel->obtenerProductos();
+    // Ejecutamos el método obtenerProductos()
+    // Devuelve un mysqli_result
+    $productos = $productoModel->obtenerProductos();
 
-// Carga de la vista 
-require_once __DIR__ . '/views/index.view.php';
-
-// Cerrar la conexión aunque no es necesario ya que se cerrará automáticamente al finalizar el script
-$db->cerrarConexion();
+    // Carga de la vista
+    require_once __DIR__ . '/views/index.view.php';
+} catch (Exception $e) {
+    require_once __DIR__ . '/views/error.view.php';
+} finally {
+    // Cerrar la conexión
+    if ($db !== null) {
+        $db->cerrarConexion();
+    }
+}

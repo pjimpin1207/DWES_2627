@@ -39,12 +39,12 @@ Class Producto {
 
     ) {
 
-        $this->id = $id;
-        $this->nombre = $nombre;
-        $this->descripcion = $descripcion;
-        $this->precio = $precio;
-        $this->stock = $stock;
-        $this->categoria_id = $categoria_id;
+        $this->id = $id ?? ($this->id ?? null);
+        $this->nombre = $nombre ?? ($this->nombre ?? null);
+        $this->descripcion = $descripcion ?? ($this->descripcion ?? null);
+        $this->precio = $precio ?? ($this->precio ?? null);
+        $this->stock = $stock ?? ($this->stock ?? null);
+        $this->categoria_id = $categoria_id ?? ($this->categoria_id ?? null);
 
     }
 }
